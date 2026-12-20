@@ -7,7 +7,7 @@
         <mxCell id="iqgQ1D0NxeOOvJF6WOUN-1" parent="1" style="whiteSpace=wrap;html=1;align=center;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Paciente" vertex="1">
           <mxGeometry height="40" width="100" x="50" y="80" as="geometry" />
         </mxCell>
-        <mxCell id="iqgQ1D0NxeOOvJF6WOUN-2" parent="1" style="whiteSpace=wrap;html=1;align=center;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Paciente" vertex="1">
+        <mxCell id="iqgQ1D0NxeOOvJF6WOUN-2" parent="1" style="whiteSpace=wrap;html=1;align=center;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Médico" vertex="1">
           <mxGeometry height="40" width="100" x="230" y="80" as="geometry" />
         </mxCell>
       </root>
