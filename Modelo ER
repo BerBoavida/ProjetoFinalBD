@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Página-1" id="aU-Sia9DUc5Za-9j-R35">
-    <mxGraphModel dx="1078" dy="689" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="550" dy="688" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -94,12 +94,9 @@
         <mxCell id="ibomrLaB8w2wnayVXcxr-37" parent="1" style="shape=rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;align=center;strokeColor=#E8C36A;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#FFF6E0;" value="Inclui" vertex="1">
           <mxGeometry height="40" width="80" x="170" y="270" as="geometry" />
         </mxCell>
-        <mxCell id="ibomrLaB8w2wnayVXcxr-42" edge="1" parent="1" source="ibomrLaB8w2wnayVXcxr-40" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidEdgeSpacing=14;exitX=0;exitY=0.5;exitDx=0;exitDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=none;endFill=0;endSize=7;">
+        <mxCell id="ibomrLaB8w2wnayVXcxr-42" edge="1" parent="1" source="ibomrLaB8w2wnayVXcxr-40" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidEdgeSpacing=14;exitX=0;exitY=0.5;exitDx=0;exitDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=none;endFill=0;endSize=7;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="ibomrLaB8w2wnayVXcxr-18">
           <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="318" y="370" />
-              <mxPoint x="318" y="370" />
-            </Array>
+            <Array as="points" />
             <mxPoint x="290" y="370.16666666666674" as="targetPoint" />
           </mxGeometry>
         </mxCell>
@@ -121,7 +118,7 @@
         <mxCell id="ibomrLaB8w2wnayVXcxr-51" parent="1" style="shape=rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;align=center;strokeColor=#E8C36A;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#FFF6E0;" value="É paga por" vertex="1">
           <mxGeometry height="40" width="80" x="170" y="90" as="geometry" />
         </mxCell>
-        <mxCell id="ibomrLaB8w2wnayVXcxr-54" parent="1" style="shape=rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;align=center;strokeColor=#E8C36A;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#FFF6E0;" value="Rregista" vertex="1">
+        <mxCell id="ibomrLaB8w2wnayVXcxr-54" parent="1" style="shape=rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;align=center;strokeColor=#E8C36A;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#FFF6E0;" value="Regista" vertex="1">
           <mxGeometry height="40" width="80" x="400" y="20" as="geometry" />
         </mxCell>
       </root>
