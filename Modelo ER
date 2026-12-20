@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Página-1" id="aU-Sia9DUc5Za-9j-R35">
-    <mxGraphModel dx="1345" dy="1500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="2702" dy="2368" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -10,7 +10,7 @@
         <mxCell id="iqgQ1D0NxeOOvJF6WOUN-2" parent="1" style="whiteSpace=wrap;html=1;align=center;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Médico&lt;div&gt;(&lt;u&gt;id_medico&lt;/u&gt;,nome,...)&lt;/div&gt;" vertex="1">
           <mxGeometry height="40" width="120" x="320" y="80" as="geometry" />
         </mxCell>
-        <mxCell id="ibomrLaB8w2wnayVXcxr-14" parent="1" style="whiteSpace=wrap;html=1;align=center;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Recepcionista&lt;div&gt;(&lt;u&gt;id_recepcionista&lt;/u&gt;,nome,...)&lt;/div&gt;" vertex="1">
+        <mxCell id="ibomrLaB8w2wnayVXcxr-14" parent="1" style="whiteSpace=wrap;html=1;align=center;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Rececionista&lt;div&gt;(&lt;u&gt;id_rececionista&lt;/u&gt;,nome,...)&lt;/div&gt;" vertex="1">
           <mxGeometry height="40" width="160" x="470" y="80" as="geometry" />
         </mxCell>
         <mxCell id="ibomrLaB8w2wnayVXcxr-15" parent="1" style="whiteSpace=wrap;html=1;align=center;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Administrador&lt;div&gt;(&lt;u style=&quot;&quot;&gt;id_administrador,&lt;/u&gt;nome,...)&lt;/div&gt;" vertex="1">
@@ -31,7 +31,7 @@
         <mxCell id="ibomrLaB8w2wnayVXcxr-25" parent="1" style="whiteSpace=wrap;html=1;align=center;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Consumo_Material&lt;div&gt;(&lt;u&gt;id_consumo_material&lt;/u&gt;,&lt;/div&gt;&lt;div&gt;id_tratamento_realizado,&lt;/div&gt;&lt;div&gt;id_material,..)&lt;/div&gt;" vertex="1">
           <mxGeometry height="80" width="160" x="140" y="530" as="geometry" />
         </mxCell>
-        <mxCell id="ibomrLaB8w2wnayVXcxr-28" parent="1" style="whiteSpace=wrap;html=1;align=center;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Pagamento&lt;div&gt;(&lt;u&gt;id_paciente&lt;/u&gt;,id_consulta,&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(27, 31, 36), rgb(207, 211, 215));&quot;&gt;id_recepcionaista)&lt;/span&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="ibomrLaB8w2wnayVXcxr-28" parent="1" style="whiteSpace=wrap;html=1;align=center;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Pagamento&lt;div&gt;(&lt;u&gt;id_pagamento&lt;/u&gt;,id_consulta,&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(27, 31, 36), rgb(207, 211, 215));&quot;&gt;id_recepcionaista)&lt;/span&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="50" width="160" x="135" y="-10" as="geometry" />
         </mxCell>
         <mxCell id="ibomrLaB8w2wnayVXcxr-31" parent="1" style="shape=rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;align=center;strokeColor=#E8C36A;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#FFF6E0;" value="Tem" vertex="1">
