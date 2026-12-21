@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Página-1" id="aU-Sia9DUc5Za-9j-R35">
-    <mxGraphModel dx="2702" dy="2368" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="2530" dy="2257" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -50,7 +50,7 @@
           <mxGeometry height="40" width="80" x="180" y="457" as="geometry" />
         </mxCell>
         <mxCell id="ibomrLaB8w2wnayVXcxr-47" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;align=left;" value="&lt;ul&gt;&lt;li&gt;Um paciente &lt;em&gt;tem&lt;/em&gt; 0 a N consultas. Uma consulta &lt;em&gt;pertence a&lt;/em&gt; um paciente.&lt;/li&gt;&lt;li&gt;Um médico &lt;em&gt;realiza&lt;/em&gt; 0 a N consultas. Uma consulta &lt;em&gt;é realizada por&lt;/em&gt; um médico&lt;/li&gt;&lt;li&gt;Uma consulta &lt;em&gt;inclui&lt;/em&gt; 0 a N tratamentos realizados. Um tratamento realizado &lt;em&gt;pertence a&lt;/em&gt; uma consulta&lt;/li&gt;&lt;li&gt;Um tratamento (catálogo) &lt;em&gt;é aplicado em&lt;/em&gt; 0 a N tratamentos realizados. Um tratamento realizado &lt;em&gt;refere-se a&lt;/em&gt; um tratamento&lt;/li&gt;&lt;li&gt;Um tratamento realizado &lt;em&gt;usa&amp;nbsp;&lt;/em&gt;0 a N materiais (registos de consumo). Um consumo &lt;em&gt;refere-se a&lt;/em&gt; um tratamento realizado&lt;/li&gt;&lt;li&gt;Um material &lt;em&gt;é usado em&lt;/em&gt; 0 a N consumos. Um consumo &lt;em&gt;refere-se a&lt;/em&gt; um material&lt;/li&gt;&lt;li&gt;Uma consulta &lt;em&gt;é paga por&lt;/em&gt; 0 a N pagamentos. Um pagamento &lt;em&gt;refere-se a&lt;/em&gt; uma consulta&lt;/li&gt;&lt;li&gt;Um rececionista &lt;em&gt;regista&lt;/em&gt; 0 a N pagamentos. Um pagamento &lt;em&gt;é registado por&lt;/em&gt; um rececionista&lt;/li&gt;&lt;/ul&gt;" vertex="1">
-          <mxGeometry height="330" width="330" x="450" y="710" as="geometry" />
+          <mxGeometry height="330" width="330" x="470" y="610" as="geometry" />
         </mxCell>
         <mxCell id="ibomrLaB8w2wnayVXcxr-49" parent="1" style="shape=rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;align=center;strokeColor=#E8C36A;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#FFF6E0;" value="É usado em" vertex="1">
           <mxGeometry height="60" width="90" x="595" y="411" as="geometry" />
