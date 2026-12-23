@@ -193,34 +193,3 @@ DROP TRIGGER IF EXISTS trg_pagamento_limite ON pagamento;
 CREATE TRIGGER trg_pagamento_limite
 BEFORE INSERT OR UPDATE ON pagamento
 FOR EACH ROW EXECUTE FUNCTION fn_check_pagamento_limite();
-
--- ---------------------------------------------------------------------
--- Trigger 4: impedir consultas sobrepostas do mesmo médico
--- ---------------------------------------------------------------------
-CREATE OR REPLACE FUNCTION fn_check_consulta_sobreposicao()
-RETURNS trigger
-LANGUAGE plpgsql
-AS $$
-BEGIN
-  IF EXISTS (
-    SELECT 1
-    FROM consulta c
-    WHERE c.id_medico = NEW.id_medico
-      AND c.id_consulta <> COALESCE(NEW.id_consulta, -1)
-      AND c.estado <> 'Cancelada'
-      AND tsrange(c.data_hora_inicio, c.data_hora_fim)
-          && tsrange(NEW.data_hora_inicio, NEW.data_hora_fim)
-  ) THEN
-    RAISE EXCEPTION 'Médico % já tem consulta sobreposta no intervalo % - %',
-      NEW.id_medico, NEW.data_hora_inicio, NEW.data_hora_fim
-      USING ERRCODE = '23514';
-  END IF;
-
-  RETURN NEW;
-END;
-$$;
-
-DROP TRIGGER IF EXISTS trg_consulta_sobreposicao ON consulta;
-CREATE TRIGGER trg_consulta_sobreposicao
-BEFORE INSERT OR UPDATE ON consulta
-FOR EACH ROW EXECUTE FUNCTION fn_check_consulta_sobreposicao();
