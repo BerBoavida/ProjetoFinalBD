@@ -9,3 +9,5 @@ SELECT pg_sleep(5);   -- dar tempo à Sessão B tentar
 COMMIT;
 
 SELECT stock_atual FROM material WHERE id_material = 9;  
+
+
