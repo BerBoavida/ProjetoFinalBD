@@ -1,3 +1,6 @@
+-- Executar depois de CreateTables.sql e InsertTables.sql
+SET search_path = public;
+
 --RN1: um médico não pode ter consultas com horários
 --sobrepostos
 
@@ -5,7 +8,7 @@ create or replace function fn_consulta_sem_sobreposicao()
 returns trigger
 language plpgsql
 security definer
-SET search_path = pg_catalog, "ProjetoFinal", pg_temp
+SET search_path = pg_catalog, public, pg_temp
 as $$
 declare
 	v_id int;
@@ -47,7 +50,7 @@ create or replace function fn_consulta_estado()
 returns trigger
 language plpgsql
 security definer
-set search_path = pg_catalog, "ProjetoFinal", pg_temp
+set search_path = pg_catalog, public, pg_temp
 as $$
 begin
 	if new.estado <> 'Realizada'
@@ -81,7 +84,7 @@ create or replace function fn_tratamento_consulta_realizada()
 returns trigger
 language plpgsql
 security definer
-set search_path = pg_catalog, "ProjetoFinal", pg_temp
+set search_path = pg_catalog, public, pg_temp
 as $$
 declare
 	v_estado varchar(20);
@@ -113,7 +116,7 @@ create or replace function fn_consumo_stock()
 returns trigger
 language plpgsql
 security definer
-set search_path = pg_catalog, "ProjetoFinal", pg_temp
+set search_path = pg_catalog, public, pg_temp
 as $$
 declare
 	v_stock int;
@@ -162,7 +165,7 @@ create or replace function fn_pagamento_valido()
 returns trigger
 language plpgsql
 security definer
-set search_path = pg_catalog, "ProjetoFinal", pg_temp
+set search_path = pg_catalog, public, pg_temp
 as $$
 declare
 	v_estado varchar(20);
@@ -210,7 +213,7 @@ create or replace function fn_nif_unico()
 returns trigger
 language plpgsql
 security definer
-set search_path = pg_catalog, "ProjetoFinal", pg_temp
+set search_path = pg_catalog, public, pg_temp
 as $$
 begin
 	if(TG_TABLE_NAME <> 'paciente' and exists (select 1 from paciente where nif = new.nif)) 
@@ -249,3 +252,92 @@ create trigger trg_nif_unico
 	before insert or update of nif on administrador  
 	for each row execute function fn_nif_unico();
 
+-- Correções às regras RN8, RN10 e RN11.
+
+-- RN8: alterar ou apagar um tratamento não pode deixar a consulta com
+-- pagamentos acima do total
+create or replace function fn_rn8_tratamento()
+returns trigger
+language plpgsql
+security definer
+set search_path = pg_catalog, public, pg_temp
+as $$
+declare
+	v_total numeric;
+	v_pago numeric;
+begin
+	perform 1 from consulta where id_consulta = old.id_consulta for update;
+
+	select coalesce(sum(quantidade * preco_aplicado),0) into v_total
+	from tratamento_realizado where id_consulta = old.id_consulta;
+
+	select coalesce(sum(valor),0) into v_pago
+	from pagamento where id_consulta = old.id_consulta;
+
+	if v_pago > v_total then
+		raise exception 'RN8: a consulta % ficaria com pagamentos (%) acima do total dos tratamentos (%)',
+			old.id_consulta, v_pago, v_total
+		using errcode = 'check_violation';
+	end if;
+
+	return null;
+end;
+$$;
+
+drop trigger if exists trg_rn8_tratamento on tratamento_realizado;
+create trigger trg_rn8_tratamento
+	after update or delete on tratamento_realizado
+	for each row execute function fn_rn8_tratamento();
+
+-- RN10: bloqueia o NIF até ao fim da transação, para duas sessões não o
+-- registarem em tabelas diferentes ao mesmo tempo. Os triggers correm por
+-- ordem alfabética: trg_nif_bloqueio corre antes de trg_nif_unico.
+create or replace function fn_nif_bloqueio()
+returns trigger
+language plpgsql
+security definer
+set search_path = pg_catalog, public, pg_temp
+as $$
+begin
+	perform pg_advisory_xact_lock(hashtext(new.nif));
+	return new;
+end;
+$$;
+
+drop trigger if exists trg_nif_bloqueio on paciente;
+create trigger trg_nif_bloqueio before insert or update of nif on paciente
+	for each row execute function fn_nif_bloqueio();
+drop trigger if exists trg_nif_bloqueio on medico;
+create trigger trg_nif_bloqueio before insert or update of nif on medico
+	for each row execute function fn_nif_bloqueio();
+drop trigger if exists trg_nif_bloqueio on rececionista;
+create trigger trg_nif_bloqueio before insert or update of nif on rececionista
+	for each row execute function fn_nif_bloqueio();
+drop trigger if exists trg_nif_bloqueio on administrador;
+create trigger trg_nif_bloqueio before insert or update of nif on administrador
+	for each row execute function fn_nif_bloqueio();
+
+-- RN11: pacientes e funcionários não se eliminam, desativam-se
+create or replace function fn_sem_eliminar()
+returns trigger
+language plpgsql
+set search_path = pg_catalog, public, pg_temp
+as $$
+begin
+	raise exception 'RN11: não é permitido eliminar registos de %; use ativo = false', tg_table_name
+	using errcode = 'check_violation';
+end;
+$$;
+
+drop trigger if exists trg_sem_eliminar on paciente;
+create trigger trg_sem_eliminar before delete or truncate on paciente
+	for each statement execute function fn_sem_eliminar();
+drop trigger if exists trg_sem_eliminar on medico;
+create trigger trg_sem_eliminar before delete or truncate on medico
+	for each statement execute function fn_sem_eliminar();
+drop trigger if exists trg_sem_eliminar on rececionista;
+create trigger trg_sem_eliminar before delete or truncate on rececionista
+	for each statement execute function fn_sem_eliminar();
+drop trigger if exists trg_sem_eliminar on administrador;
+create trigger trg_sem_eliminar before delete or truncate on administrador
+	for each statement execute function fn_sem_eliminar();

@@ -12,6 +12,12 @@
 
 BEGIN;
 
+-- Desativa os triggers só durante a carga (o ROLLBACK volta a ativá-los).
+ALTER TABLE public.medico DISABLE TRIGGER USER;
+ALTER TABLE public.paciente DISABLE TRIGGER USER;
+ALTER TABLE public.consulta DISABLE TRIGGER USER;
+ALTER TABLE public.tratamento_realizado DISABLE TRIGGER USER;
+
 INSERT INTO public.medico
 (id_medico, nome, nif, telefone, username, password)
 SELECT -920000 - g, 'Medico teste ' || g, (870000000 + g)::text,
@@ -53,6 +59,10 @@ ANALYZE public.paciente;
 ANALYZE public.consulta;
 ANALYZE public.tratamento;
 ANALYZE public.tratamento_realizado;
+
+-- Remove os índices, se já existirem, para medir o "antes" (anulado pelo ROLLBACK).
+DROP INDEX IF EXISTS public.idx_consulta_medico_data,
+    public.idx_consulta_paciente_data, public.idx_tratamento_realizado_consulta;
 
 -- 2. Verificar os índices existentes ANTES da alteração.
 -- O PostgreSQL cria automaticamente índices para PK e UNIQUE,

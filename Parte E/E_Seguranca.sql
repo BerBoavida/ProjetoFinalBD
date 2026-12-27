@@ -6,9 +6,21 @@
 
 BEGIN;
 
-CREATE ROLE clinica_administrador NOLOGIN;
-CREATE ROLE clinica_recepcionista NOLOGIN;
-CREATE ROLE clinica_medico NOLOGIN;
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'clinica_administrador') THEN
+    CREATE ROLE clinica_administrador NOLOGIN;
+  END IF;
+END $$;
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'clinica_recepcionista') THEN
+    CREATE ROLE clinica_recepcionista NOLOGIN;
+  END IF;
+END $$;
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'clinica_medico') THEN
+    CREATE ROLE clinica_medico NOLOGIN;
+  END IF;
+END $$;
 
 -- 1. Princípio do menor privilégio: negar acesso implícito às tabelas.
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;
@@ -64,7 +76,7 @@ TO clinica_medico;
 -- session_user identifica a sessão autenticada, mesmo com SET ROLE.
 -- SECURITY DEFINER permite a leitura interna sem expor credenciais
 -- nem causar recursão nas políticas RLS; funções pertencem ao proprietário.
-CREATE FUNCTION public.clinica_medico_id()
+CREATE OR REPLACE FUNCTION public.clinica_medico_id()
 RETURNS int
 LANGUAGE sql STABLE SECURITY DEFINER
 SET search_path = pg_catalog, public
@@ -73,7 +85,7 @@ AS $$
     WHERE username = session_user::text AND ativo = true;
 $$;
 
-CREATE FUNCTION public.clinica_paciente_acompanhado(p_id_paciente int)
+CREATE OR REPLACE FUNCTION public.clinica_paciente_acompanhado(p_id_paciente int)
 RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER
 SET search_path = pg_catalog, public
@@ -97,30 +109,37 @@ ALTER TABLE public.consulta ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.tratamento_realizado ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.consumo_material ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS paciente_rececao ON public.paciente;
 CREATE POLICY paciente_rececao ON public.paciente
 FOR ALL TO clinica_recepcionista USING (true) WITH CHECK (true);
 
+DROP POLICY IF EXISTS paciente_medico ON public.paciente;
 CREATE POLICY paciente_medico ON public.paciente
 FOR SELECT TO clinica_medico
 USING (public.clinica_paciente_acompanhado(id_paciente));
 
+DROP POLICY IF EXISTS consulta_admin ON public.consulta;
 CREATE POLICY consulta_admin ON public.consulta
 FOR SELECT TO clinica_administrador USING (true);
 
+DROP POLICY IF EXISTS consulta_rececao ON public.consulta;
 CREATE POLICY consulta_rececao ON public.consulta
 FOR ALL TO clinica_recepcionista USING (true) WITH CHECK (true);
 
 -- Um médico pode ler o histórico integral de um paciente acompanhado.
 -- Apenas pode modificar as suas próprias consultas.
+DROP POLICY IF EXISTS consulta_medico_leitura ON public.consulta;
 CREATE POLICY consulta_medico_leitura ON public.consulta
 FOR SELECT TO clinica_medico
 USING (public.clinica_paciente_acompanhado(id_paciente));
 
+DROP POLICY IF EXISTS consulta_medico_escrita ON public.consulta;
 CREATE POLICY consulta_medico_escrita ON public.consulta
 FOR UPDATE TO clinica_medico
 USING (id_medico = public.clinica_medico_id())
 WITH CHECK (id_medico = public.clinica_medico_id());
 
+DROP POLICY IF EXISTS tratamento_medico_leitura ON public.tratamento_realizado;
 CREATE POLICY tratamento_medico_leitura ON public.tratamento_realizado
 FOR SELECT TO clinica_medico
 USING (EXISTS (
@@ -128,6 +147,7 @@ USING (EXISTS (
     WHERE c.id_consulta = tratamento_realizado.id_consulta
 ));
 
+DROP POLICY IF EXISTS tratamento_medico_insercao ON public.tratamento_realizado;
 CREATE POLICY tratamento_medico_insercao ON public.tratamento_realizado
 FOR INSERT TO clinica_medico
 WITH CHECK (EXISTS (
@@ -137,6 +157,7 @@ WITH CHECK (EXISTS (
       AND c.estado = 'Realizada'
 ));
 
+DROP POLICY IF EXISTS consumo_medico_leitura ON public.consumo_material;
 CREATE POLICY consumo_medico_leitura ON public.consumo_material
 FOR SELECT TO clinica_medico
 USING (EXISTS (
@@ -144,6 +165,7 @@ USING (EXISTS (
     WHERE tr.id_tratamento_realizado = consumo_material.id_tratamento_realizado
 ));
 
+DROP POLICY IF EXISTS consumo_medico_insercao ON public.consumo_material;
 CREATE POLICY consumo_medico_insercao ON public.consumo_material
 FOR INSERT TO clinica_medico
 WITH CHECK (EXISTS (
